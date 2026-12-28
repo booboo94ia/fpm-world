@@ -605,7 +605,8 @@ function init3D(){
  {const fl=mesh(new T.CircleGeometry(14,64),new T.MeshStandardMaterial({color:G(.06),metalness:.85,roughness:.36,envMapIntensity:.3}),lab);fl.rotation.x=-Math.PI/2;fl.position.y=-2.5;
   for(const r of [2.4,3.6,5.4,8]){const o=mesh(new T.TorusGeometry(r,.02,6,128),light(r<3?.8:.16),lab);o.rotation.x=Math.PI/2;o.position.y=-2.48}
   const tb=new T.CylinderGeometry(.04,.04,7,10),po=new T.BoxGeometry(.5,8,.5),cb=new T.CylinderGeometry(.012,.012,1,6);
-  for(let i=0;i<14;i++){const a=(i+.5)/14*TAU,s=Math.sin(a),c=Math.cos(a);const l=mesh(tb,light(.8),lab);l.position.set(s*5.4,1,c*5.4);const p=mesh(po,post,lab);p.position.set(s*6.1,1.4,c*6.1);p.rotation.y=a}
+  for(let i=0;i<14;i++){const a=(i+.5)/14*TAU,s=Math.sin(a),c=Math.cos(a);if(i<1||i>10)continue; // rien entre la caméra et la sphère quand la salle tourne
+   const l=mesh(tb,light(.8),lab);l.position.set(s*5.4,1,c*5.4);const p=mesh(po,post,lab);p.position.set(s*6.1,1.4,c*6.1);p.rotation.y=a}
   for(let i=0;i<8;i++){const a=i/8*TAU,A0=V(Math.sin(a)*1.05,1.06,Math.cos(a)*1.05),B0=V(Math.sin(a)*4,6,Math.cos(a)*4),d=B0.clone().sub(A0),o=mesh(cb,chrome,lab);o.scale.y=d.length();o.position.copy(A0).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize())}
   for(const r of [2.6,4]){const o=mesh(new T.TorusGeometry(r,.07,10,96),black,lab);o.rotation.x=Math.PI/2;o.position.y=3.2+r*.3}}
 
