@@ -83,6 +83,7 @@ const scenes = {
     /* heure, haut du ciel, bas du ciel, soleil, force */
     const C = [[0, "#07090f", "#101218", "#8fa8d8", .7], [5.5, "#0d1220", "#2a2430", "#8fa8d8", .7], [7.5, "#35507a", "#e39a62", "#ffb070", 2], [10, "#4f86bd", "#bcd3e2", "#fff2dc", 3.6], [14, "#3f7fc0", "#a9cbe4", "#ffffff", 4.2], [17.5, "#4a78a8", "#e8bd86", "#ffd9a0", 3.2], [19.5, "#2a2a52", "#d8653a", "#ff8a4a", 1.8], [21, "#0e1228", "#3a2434", "#8fa8d8", .8], [24, "#07090f", "#101218", "#8fa8d8", .7]].map(x => [x[0], ...x.slice(1, 4).map(c => new T.Color(c)), x[4]]);
     const paris = () => { const p = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()), v = t => +p.find(x => x.type === t).value; return v("hour") + v("minute") / 60; };
+    const cc = document.createElement("canvas"); cc.width = 2; cc.height = 128; const kc = cc.getContext("2d"), ciel = new T.CanvasTexture(cc); ciel.colorSpace = T.SRGBColorSpace; e.s.background = ciel;
     let but = paris(), H = calme ? but : but - 5, direct = true; const a = new T.Color(), b = new T.Color();
     const ecrire = () => { const m = Math.round((but % 24) * 60) % 1440; $("#heure-txt").textContent = `${m / 60 | 0} h ${String(m % 60).padStart(2, "0")}`; $("#heure-dit").textContent = direct ? "En ce moment à Créteil" : "Heure choisie"; $("#maintenant").hidden = direct; };
     r.value = but; ecrire(); r.addEventListener("input", () => { direct = false; but = +r.value; ecrire(); e.reveil(); });
@@ -91,7 +92,7 @@ const scenes = {
     e.cadre = a => { const z = Math.max(12.5, 21 / a * .95); e.c.position.set(0, .9, z); e.c.lookAt(0, .05, 0); };
     e.maj = (t, dt) => {
       H = calme ? but : vers(H, but, dt, 3); const x = ((H % 24) + 24) % 24; let i = 0; while (i < C.length - 2 && C[i + 1][0] <= x) i++; const p = C[i], q = C[i + 1], u = doux((x - p[0]) / (q[0] - p[0]));
-      a.lerpColors(p[1], q[1], u); b.lerpColors(p[2], q[2], u); el.style.background = `linear-gradient(#${a.getHexString()},#${b.getHexString()} 78%)`;
+      a.lerpColors(p[1], q[1], u); b.lerpColors(p[2], q[2], u); const dg = kc.createLinearGradient(0, 0, 0, 128); dg.addColorStop(0, "#" + a.getHexString()); dg.addColorStop(.62, "#" + b.getHexString()); kc.fillStyle = dg; kc.fillRect(0, 0, 2, 128); ciel.needsUpdate = true;
       const jour = clamp((u * (q[4] - p[4]) + p[4] - .8) / 2.4), nuit = 1 - jour, sj = x > 6 && x < 20.5; sol.color.lerpColors(p[3], q[3], u); sol.intensity = p[4] + (q[4] - p[4]) * u; const an = sj ? (x - 6) / 14.5 * Math.PI : ((x + 24 - 20.5) % 24) / 9.5 * Math.PI;
       sol.position.set(-Math.cos(an) * 9, 2.5 + Math.sin(an) * 8, 8); astre.position.set(-Math.cos(an) * 9.5, .6 + Math.sin(an) * 5.4, -14); astre.material.color.set(sj ? 0xfff0c4 : 0xdfe6f2).multiplyScalar(sj ? 1.6 : .9); astre.scale.setScalar(sj ? 1 : .62);
       e.s.environmentIntensity = .3 + jour * .75; me.opacity = nuit * .8; L.lampes.forEach(l => l.intensity = l.userData.i * (.12 + nuit * .95)); L.enseigne.emissiveIntensity = .12 + nuit * .7;
