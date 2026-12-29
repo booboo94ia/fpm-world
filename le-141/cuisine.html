@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notre cuisine : la carte du 141, Créteil</title>
+<meta name="description" content="Mlewi, makloub, chapati, pizzas, tacos et burgers : la carte du 141 et ses spécialités tunisiennes. Composez votre sélection et demandez un devis.">
+<meta name="theme-color" content="#101010">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le 141">
+<meta property="og:title" content="Notre cuisine : la carte du 141, Créteil"><meta property="og:description" content="Mlewi, makloub, chapati, pizzas, tacos et burgers : la carte du 141 et ses spécialités tunisiennes. Composez votre sélection et demandez un devis.">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Le 141, accueil"><span>Le</span><b>141</b></a>
+  <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><i></i><i></i></button>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="cuisine.html" aria-current="page">Notre cuisine</a>
+    <a href="evenements.html">Événements privés</a>
+    <a href="galerie.html">Galerie</a>
+    <a class="btn" href="contact.html">Demander un devis</a>
+  </nav>
+</header>
+<main id="contenu">
+<section class="hero page dark">
+  <picture><img src="assets/img/verte-1600.webp" srcset="assets/img/verte-800.webp 800w, assets/img/verte-1600.webp 1600w" sizes="100vw" width="2000" height="2667" alt="Pizza aux feuilles vertes et au fromage frais, vue de dessus" fetchpriority="high"></picture>
+  <h1>Entre Naples et Tunis, il y a Créteil</h1>
+  <div class="foot"><p class="lead">Une carte où la margherita côtoie le mlewi, et où la harissa se glisse sous la mozzarella.</p><div class="row"><a class="btn" href="#carte">Voir la carte</a></div></div>
+</section>
+
+<section class="band">
+  <div class="duo">
+    <figure><picture class="unveil"><img src="assets/img/pizza141-450.webp" srcset="assets/img/pizza141-450.webp 450w" sizes="(max-width:980px) 100vw, 58vw" width="450" height="560" alt="Pizza du 141 nappée de sauce, dans sa boîte à emporter" loading="lazy" decoding="async"></picture><figcaption>Une pizza du 141, photographiée dans sa boîte.</figcaption></figure>
+    <div class="stack">
+      <h2>Généreux d’abord</h2>
+      <p class="lead">Une croûte marquée par la chaleur, une garniture qui va jusqu’au bord : c’est une vraie pizza du 141, sans mise en scène.</p>
+      <p class="soft">La même idée vaut pour le reste de la carte. Des plats qu’on connaît, servis chauds, à partager ou à garder pour soi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="carte">
+  <div class="head"><h2>La carte</h2><p class="soft">Ajoutez les plats qui vous tentent : ils seront joints à votre demande de devis.</p></div>
+  <div class="tabs" role="tablist" aria-label="Familles de plats"><button role="tab" id="t-spe-cialite-s-tunisiennes" aria-controls="p-spe-cialite-s-tunisiennes">Spécialités tunisiennes</button><button role="tab" id="t-pizzas" aria-controls="p-pizzas">Pizzas</button><button role="tab" id="t-tacos" aria-controls="p-tacos">Tacos</button><button role="tab" id="t-burgers-et-sandwichs" aria-controls="p-burgers-et-sandwichs">Burgers et sandwichs</button></div>
+<div role="tabpanel" id="p-spe-cialite-s-tunisiennes" aria-labelledby="t-spe-cialite-s-tunisiennes"><ul class="dishes"><li><div><h3>Mlewi</h3><p>Galette de semoule feuilletée, cuite à la plaque, roulée autour de sa garniture.</p></div><button class="add" data-dish="Mlewi" aria-pressed="false" aria-label="Mlewi : ajouter à ma demande de devis">Ajouter</button></li><li><div><h3>Makloub poulet</h3><p>Pâte à pizza pliée en deux et garnie de poulet.</p></div><button class="add" data-dish="Makloub poulet" aria-pressed="false" aria-label="Makloub poulet : ajouter à ma demande de devis">Ajouter</button></li><li><div><h3>Chapati</h3><p>Pain rond et moelleux, garni puis servi chaud.</p></div><button class="add" data-dish="Chapati" aria-pressed="false" aria-label="Chapati : ajouter à ma demande de devis">Ajouter</button></li><li><div><h3>Baguette farcie</h3><p>Garnie puis passée au four.</p></div><button class="add" data-dish="Baguette farcie" aria-pressed="false" aria-label="Baguette farcie : ajouter à ma demande de devis">Ajouter</button></li><li><div><h3>Pizza Tunisienne</h3><p>Sauce tomate, mozzarella, harissa, viande hachée, poivrons, œuf.</p></div><button class="add" data-dish="Pizza Tunisienne" aria-pressed="false" aria-label="Pizza Tunisienne : ajouter à ma demande de devis">Ajouter</button></li></ul></div>
+<div role="tabpanel" id="p-pizzas" aria-labelledby="t-pizzas"><ul class="dishes"><li><div><h3>Margherita</h3><p>Sauce tomate, mozzarella.</p></div><button class="add" data-dish="Margherita" aria-pressed="false" aria-label="Margherita : ajouter à ma demande de devis">Ajouter</button></li><li><div><h3>Campione</h3><p>Mozzarella, viande hachée, champignons, œuf.</p></div><button class="add" data-dish="Campione" aria-pressed="false" aria-label="Campione : ajouter à ma demande de devis">Ajouter</button></li><li><div><h3>Kebab</h3><p>Mozzarella, viande kebab, oignons, olives.</p></div><button class="add" data-dish="Kebab" aria-pressed="false" aria-label="Kebab : ajouter à ma demande de devis">Ajouter</button></li><li><div><h3>Végétarienne</h3><p>Mozzarella, artichauts, poivrons, oignons, champignons.</p></div><button class="add" data-dish="Végétarienne" aria-pressed="false" aria-label="Végétarienne : ajouter à ma demande de devis">Ajouter</button></li></ul></div>
+<div role="tabpanel" id="p-tacos" aria-labelledby="t-tacos"><ul class="dishes"><li><div><h3>Tacos M</h3><p>Une viande au choix, frites, sauce fromagère, sauce au choix.</p></div><button class="add" data-dish="Tacos M" aria-pressed="false" aria-label="Tacos M : ajouter à ma demande de devis">Ajouter</button></li><li><div><h3>Tacos double</h3><p>Deux viandes au choix, frites, sauce fromagère, sauce au choix.</p></div><button class="add" data-dish="Tacos double" aria-pressed="false" aria-label="Tacos double : ajouter à ma demande de devis">Ajouter</button></li><li><div><h3>Tacos maxi</h3><p>Le plus grand format, pour les grandes faims.</p></div><button class="add" data-dish="Tacos maxi" aria-pressed="false" aria-label="Tacos maxi : ajouter à ma demande de devis">Ajouter</button></li></ul></div>
+<div role="tabpanel" id="p-burgers-et-sandwichs" aria-labelledby="t-burgers-et-sandwichs"><ul class="dishes"><li><div><h3>Sandwich 141</h3><p>Quatre steaks, œuf, fromage, crudités, sauce au choix.</p></div><button class="add" data-dish="Sandwich 141" aria-pressed="false" aria-label="Sandwich 141 : ajouter à ma demande de devis">Ajouter</button></li><li><div><h3>Cheese burger</h3><p>Steak, fromage.</p></div><button class="add" data-dish="Cheese burger" aria-pressed="false" aria-label="Cheese burger : ajouter à ma demande de devis">Ajouter</button></li><li><div><h3>Chicken burger</h3><p>Poulet pané, cheddar.</p></div><button class="add" data-dish="Chicken burger" aria-pressed="false" aria-label="Chicken burger : ajouter à ma demande de devis">Ajouter</button></li><li><div><h3>Nuggets</h3><p>Par cinq.</p></div><button class="add" data-dish="Nuggets" aria-pressed="false" aria-label="Nuggets : ajouter à ma demande de devis">Ajouter</button></li></ul></div>
+  <p class="soft small" style="margin-top:32px">Compositions relevées sur les cartes en ligne du restaurant. Prix et disponibilité : <a href="tel:+33142078199">01 42 07 81 99</a>. Pour les allergènes, demandez avant de commander.</p>
+</section>
+<div class="pick" hidden role="status"><span></span><a href="contact.html">Demander un devis</a></div>
+
+<section class="band">
+  <div class="head"><h2>Cinq noms à connaître avant de commander</h2></div>
+  <ul class="lines">
+    <li><h3>Mlewi</h3><p>Une galette de semoule pliée et repliée, qui devient feuilletée à la plaque.</p></li>
+    <li><h3>Makloub</h3><p>« Retourné », en arabe : une pâte à pizza garnie et refermée comme un sandwich.</p></li>
+    <li><h3>Chapati</h3><p>Dans sa version tunisienne, un pain rond et épais, ouvert en deux puis garni.</p></li>
+    <li><h3>Baguette farcie</h3><p>Le pain de tous les jours, rempli puis passé au four.</p></li>
+    <li><h3>Harissa</h3><p>La pâte de piments qui relève la pizza Tunisienne. Vous l’aimez douce ? Dites-le à la commande.</p></li>
+  </ul>
+</section>
+
+<section class="band dark">
+  <div class="duo bleed flip">
+    <figure><picture class="unveil"><img src="assets/img/sandwich-1600.webp" srcset="assets/img/sandwich-800.webp 800w, assets/img/sandwich-1600.webp 1600w" sizes="(max-width:980px) 100vw, 60vw" width="2000" height="1333" alt="Sandwich baguette garni de crudités" loading="lazy" decoding="async"></picture></figure>
+    <div class="stack">
+      <h2>L’équipe et les produits</h2>
+      <p class="lead">Pâte, mozzarella, légumes, viandes, sauces : la carte tient sur des produits simples, assemblés à la demande.</p>
+      <p class="soft">Vous voulez connaître l’origine d’une viande ou la composition d’une sauce ? L’équipe vous répond au comptoir et au téléphone.</p>
+      <p><a class="link" href="tel:+33142078199">01 42 07 81 99</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band cta">
+  <h2>Composez votre table, on la chiffre</h2>
+  <p class="lead">Choisissez vos plats dans la carte, puis envoyez-nous la date et le nombre de convives.</p>
+  <div class="row"><a class="btn" href="contact.html">Demander un devis</a><a class="btn ghost" href="#carte">Revenir à la carte</a></div>
+</section>
+
+</main>
+<footer class="band dark">
+  <div class="foot-main">
+    <a class="logo" href="index.html" aria-label="Le 141, accueil"><span>Le</span><b>141</b></a>
+    <div><h2>Venir</h2><p>141 rue Chéret<br>94000 Créteil</p><p><a href="https://www.google.com/maps/search/?api=1&query=Le%20141%2C%20141%20Rue%20Ch%C3%A9ret%2C%2094000%20Cr%C3%A9teil" target="_blank" rel="noopener">Itinéraire</a></p><p><a href="tel:+33142078199">01 42 07 81 99</a></p></div>
+    <div><h2>Commander</h2><ul><li><a href="https://www.ubereats.com/fr/store/le-141/blBn1KaIQSS8Q6YGZvwW6Q" target="_blank" rel="noopener">Uber Eats</a></li><li><a href="https://deliveroo.fr/fr/menu/paris/creteil-echat-champeval/le-141-141-rue-cheret" target="_blank" rel="noopener">Deliveroo</a></li></ul><p class="small soft">Livraison de 18 h à 23 h</p></div>
+    <nav aria-label="Pied de page"><h2>Découvrir</h2><ul><li><a href="cuisine.html">Notre cuisine</a></li><li><a href="evenements.html">Événements privés</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="contact.html">Demander un devis</a></li></ul></nav>
+  </div>
+  <div class="legal"><p>Photos d’illustration, sauf la façade et la pizza en boîte, prises au 141.</p><p><a href="mentions.html">Mentions et données personnelles</a></p></div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

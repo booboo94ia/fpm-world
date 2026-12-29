@@ -1,0 +1,42 @@
+<section class="band dark" style="padding-block:clamp(130px,15vw,210px) clamp(48px,6vw,88px)">
+  <div class="head" style="margin:0"><h1 style="font-size:clamp(46px,8vw,120px);max-width:11ch">Parlez-nous de votre événement</h1><p class="lead soft" style="max-width:34ch">Deux minutes suffisent. Le devis est gratuit et ne vous engage pas.</p></div>
+</section>
+<section class="band">
+  <div class="quote">
+    <div>
+      <form id="devis" novalidate>
+        <p class="wide hint">Tous les champs sont nécessaires, sauf le message.</p>
+        <div class="wide"><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" maxlength="120" required aria-describedby="e-nom"><span class="err" id="e-nom" hidden></span></div>
+        <div><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" required aria-describedby="e-email"><span class="err" id="e-email" hidden></span></div>
+        <div><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="24" required aria-describedby="e-telephone"><span class="err" id="e-telephone" hidden></span></div>
+        <div><label for="type">Type d’événement</label><select id="type" name="type" required aria-describedby="e-type"><option value="">Choisir</option><option>Mariage</option><option>Anniversaire</option><option>Réception privée</option><option>Dîner professionnel</option><option>Séminaire</option><option>Sur mesure</option></select><span class="err" id="e-type" hidden></span></div>
+        <div><label for="date">Date souhaitée</label><input id="date" name="date" type="date" required aria-describedby="e-date"><span class="err" id="e-date" hidden></span></div>
+        <div><label for="convives">Nombre de convives</label><input id="convives" name="convives" type="number" inputmode="numeric" min="1" max="1000" required aria-describedby="e-convives"><span class="err" id="e-convives" hidden></span></div>
+        <div><label for="budget">Budget estimé</label><select id="budget" name="budget" required aria-describedby="e-budget"><option value="">Choisir</option><option>Moins de 300 €</option><option>300 à 800 €</option><option>800 à 2 000 €</option><option>Plus de 2 000 €</option><option>À définir ensemble</option></select><span class="err" id="e-budget" hidden></span></div>
+        <div class="wide"><label for="lieu">Lieu de réception</label><input id="lieu" name="lieu" list="lieux" maxlength="200" placeholder="Au restaurant, ou une adresse" required aria-describedby="e-lieu"><datalist id="lieux"><option value="Au restaurant"><option value="À mon domicile"><option value="Dans nos bureaux"></datalist><span class="err" id="e-lieu" hidden></span></div>
+        <div class="wide" id="chosen-wrap" hidden><span class="lab">Plats choisis dans la carte</span><div class="chosen" id="chosen"></div></div>
+        <div class="wide"><label for="message">Message complémentaire <span class="hint">(facultatif)</span></label><textarea id="message" name="message" maxlength="2000"></textarea></div>
+        <div class="pot" aria-hidden="true"><label>Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+        <div class="wide"><label class="check"><input type="checkbox" name="accord" required aria-describedby="e-accord"><span>J’accepte que Le 141 utilise ces informations pour répondre à ma demande. <a href="mentions.html">En savoir plus</a></span></label><span class="err" id="e-accord" hidden></span></div>
+        <div class="wide"><button class="btn" id="send">Demander un devis</button><p id="status" class="err" role="alert"></p></div>
+      </form>
+      <div id="ready" class="stack" tabindex="-1" hidden>
+        <h2>Votre demande est prête, il reste à la transmettre</h2>
+        <p class="lead">L’envoi en ligne n’est pas encore activé sur ce site. Appelez le restaurant au <a href="{{TELH}}">{{TEL}}</a> avec ce récapitulatif sous les yeux.</p>
+        <pre class="recap" id="recap"></pre>
+        <div class="row"><a class="btn" href="{{TELH}}">Appeler le {{TEL}}</a><button class="btn ghost" id="copy" type="button">Copier le récapitulatif</button></div>
+        <p><button class="link" id="edit" type="button" style="background:none;border:0;padding:10px 0;font:600 17px var(--sans);color:inherit;text-decoration:underline;cursor:pointer">Modifier ma demande</button></p>
+      </div>
+    </div>
+    <aside class="stack">
+      <h2 style="font-size:clamp(28px,2.6vw,40px)">Venir ou appeler</h2>
+      <dl class="lines">
+        <div><dt>Téléphone</dt><dd><a href="{{TELH}}">{{TEL}}</a></dd></div>
+        <div><dt>Adresse</dt><dd>141 rue Chéret<br>94000 Créteil<br><a href="{{MAPS}}" target="_blank" rel="noopener">Itinéraire</a></dd></div>
+        <div><dt>Ouverture</dt><dd>Dès 11 h. Les horaires varient selon les jours : appelez avant de venir.</dd></div>
+        <div><dt>Livraison</dt><dd>De 18 h à 23 h<br><a href="{{UBER}}" target="_blank" rel="noopener">Uber Eats</a> ou <a href="{{ROO}}" target="_blank" rel="noopener">Deliveroo</a></dd></div>
+      </dl>
+      <figure>{{img facade "Façade du 141 : enseigne anthracite et chiffres jaunes" {"s":"(max-width:980px) 100vw, 34vw"}}}<figcaption>Repérez l’enseigne anthracite.</figcaption></figure>
+    </aside>
+  </div>
+</section>

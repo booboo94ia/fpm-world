@@ -1,0 +1,52 @@
+<section class="hero page dark">
+  {{img verte "Pizza aux feuilles vertes et au fromage frais, vue de dessus" {"eager":true}}}
+  <h1>Entre Naples et Tunis, il y a Créteil</h1>
+  <div class="foot"><p class="lead">Une carte où la margherita côtoie le mlewi, et où la harissa se glisse sous la mozzarella.</p><div class="row"><a class="btn" href="#carte">Voir la carte</a></div></div>
+</section>
+
+<section class="band">
+  <div class="duo">
+    <figure>{{img pizza141 "Pizza du 141 nappée de sauce, dans sa boîte à emporter" {"s":"(max-width:980px) 100vw, 58vw","cls":"unveil"}}}<figcaption>Une pizza du 141, photographiée dans sa boîte.</figcaption></figure>
+    <div class="stack">
+      <h2>Généreux d’abord</h2>
+      <p class="lead">Une croûte marquée par la chaleur, une garniture qui va jusqu’au bord : c’est une vraie pizza du 141, sans mise en scène.</p>
+      <p class="soft">La même idée vaut pour le reste de la carte. Des plats qu’on connaît, servis chauds, à partager ou à garder pour soi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="carte">
+  <div class="head"><h2>La carte</h2><p class="soft">Ajoutez les plats qui vous tentent : ils seront joints à votre demande de devis.</p></div>
+  {{cartes}}
+  <p class="soft small" style="margin-top:32px">Compositions relevées sur les cartes en ligne du restaurant. Prix et disponibilité : <a href="{{TELH}}">{{TEL}}</a>. Pour les allergènes, demandez avant de commander.</p>
+</section>
+<div class="pick" hidden role="status"><span></span><a href="contact.html">Demander un devis</a></div>
+
+<section class="band">
+  <div class="head"><h2>Cinq noms à connaître avant de commander</h2></div>
+  <ul class="lines">
+    <li><h3>Mlewi</h3><p>Une galette de semoule pliée et repliée, qui devient feuilletée à la plaque.</p></li>
+    <li><h3>Makloub</h3><p>« Retourné », en arabe : une pâte à pizza garnie et refermée comme un sandwich.</p></li>
+    <li><h3>Chapati</h3><p>Dans sa version tunisienne, un pain rond et épais, ouvert en deux puis garni.</p></li>
+    <li><h3>Baguette farcie</h3><p>Le pain de tous les jours, rempli puis passé au four.</p></li>
+    <li><h3>Harissa</h3><p>La pâte de piments qui relève la pizza Tunisienne. Vous l’aimez douce ? Dites-le à la commande.</p></li>
+  </ul>
+</section>
+
+<section class="band dark">
+  <div class="duo bleed flip">
+    <figure>{{img sandwich "Sandwich baguette garni de crudités" {"s":"(max-width:980px) 100vw, 60vw","cls":"unveil"}}}</figure>
+    <div class="stack">
+      <h2>L’équipe et les produits</h2>
+      <p class="lead">Pâte, mozzarella, légumes, viandes, sauces : la carte tient sur des produits simples, assemblés à la demande.</p>
+      <p class="soft">Vous voulez connaître l’origine d’une viande ou la composition d’une sauce ? L’équipe vous répond au comptoir et au téléphone.</p>
+      <p><a class="link" href="{{TELH}}">{{TEL}}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band cta">
+  <h2>Composez votre table, on la chiffre</h2>
+  <p class="lead">Choisissez vos plats dans la carte, puis envoyez-nous la date et le nombre de convives.</p>
+  <div class="row"><a class="btn" href="contact.html">Demander un devis</a><a class="btn ghost" href="#carte">Revenir à la carte</a></div>
+</section>

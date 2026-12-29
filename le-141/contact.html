@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demander un devis : Le 141, Créteil</title>
+<meta name="description" content="Décrivez votre événement au 141 : date, nombre de convives, budget. Adresse, téléphone et accès au restaurant de Créteil.">
+<meta name="theme-color" content="#101010">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le 141">
+<meta property="og:title" content="Demander un devis : Le 141, Créteil"><meta property="og:description" content="Décrivez votre événement au 141 : date, nombre de convives, budget. Adresse, téléphone et accès au restaurant de Créteil.">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Le 141","telephone":"+33142078199","priceRange":"10–20 €","servesCuisine":["Pizza","Tacos","Sandwichs","Cuisine tunisienne"],"address":{"@type":"PostalAddress","streetAddress":"141 rue Chéret","postalCode":"94000","addressLocality":"Créteil","addressCountry":"FR"},"hasMap":"https://www.google.com/maps/search/?api=1&query=Le%20141%2C%20141%20Rue%20Ch%C3%A9ret%2C%2094000%20Cr%C3%A9teil"}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Le 141, accueil"><span>Le</span><b>141</b></a>
+  <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><i></i><i></i></button>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="cuisine.html">Notre cuisine</a>
+    <a href="evenements.html">Événements privés</a>
+    <a href="galerie.html">Galerie</a>
+    <a class="btn" href="contact.html" aria-current="page">Demander un devis</a>
+  </nav>
+</header>
+<main id="contenu">
+<section class="band dark" style="padding-block:clamp(130px,15vw,210px) clamp(48px,6vw,88px)">
+  <div class="head" style="margin:0"><h1 style="font-size:clamp(46px,8vw,120px);max-width:11ch">Parlez-nous de votre événement</h1><p class="lead soft" style="max-width:34ch">Deux minutes suffisent. Le devis est gratuit et ne vous engage pas.</p></div>
+</section>
+<section class="band">
+  <div class="quote">
+    <div>
+      <form id="devis" novalidate>
+        <p class="wide hint">Tous les champs sont nécessaires, sauf le message.</p>
+        <div class="wide"><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" maxlength="120" required aria-describedby="e-nom"><span class="err" id="e-nom" hidden></span></div>
+        <div><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" required aria-describedby="e-email"><span class="err" id="e-email" hidden></span></div>
+        <div><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="24" required aria-describedby="e-telephone"><span class="err" id="e-telephone" hidden></span></div>
+        <div><label for="type">Type d’événement</label><select id="type" name="type" required aria-describedby="e-type"><option value="">Choisir</option><option>Mariage</option><option>Anniversaire</option><option>Réception privée</option><option>Dîner professionnel</option><option>Séminaire</option><option>Sur mesure</option></select><span class="err" id="e-type" hidden></span></div>
+        <div><label for="date">Date souhaitée</label><input id="date" name="date" type="date" required aria-describedby="e-date"><span class="err" id="e-date" hidden></span></div>
+        <div><label for="convives">Nombre de convives</label><input id="convives" name="convives" type="number" inputmode="numeric" min="1" max="1000" required aria-describedby="e-convives"><span class="err" id="e-convives" hidden></span></div>
+        <div><label for="budget">Budget estimé</label><select id="budget" name="budget" required aria-describedby="e-budget"><option value="">Choisir</option><option>Moins de 300 €</option><option>300 à 800 €</option><option>800 à 2 000 €</option><option>Plus de 2 000 €</option><option>À définir ensemble</option></select><span class="err" id="e-budget" hidden></span></div>
+        <div class="wide"><label for="lieu">Lieu de réception</label><input id="lieu" name="lieu" list="lieux" maxlength="200" placeholder="Au restaurant, ou une adresse" required aria-describedby="e-lieu"><datalist id="lieux"><option value="Au restaurant"><option value="À mon domicile"><option value="Dans nos bureaux"></datalist><span class="err" id="e-lieu" hidden></span></div>
+        <div class="wide" id="chosen-wrap" hidden><span class="lab">Plats choisis dans la carte</span><div class="chosen" id="chosen"></div></div>
+        <div class="wide"><label for="message">Message complémentaire <span class="hint">(facultatif)</span></label><textarea id="message" name="message" maxlength="2000"></textarea></div>
+        <div class="pot" aria-hidden="true"><label>Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+        <div class="wide"><label class="check"><input type="checkbox" name="accord" required aria-describedby="e-accord"><span>J’accepte que Le 141 utilise ces informations pour répondre à ma demande. <a href="mentions.html">En savoir plus</a></span></label><span class="err" id="e-accord" hidden></span></div>
+        <div class="wide"><button class="btn" id="send">Demander un devis</button><p id="status" class="err" role="alert"></p></div>
+      </form>
+      <div id="ready" class="stack" tabindex="-1" hidden>
+        <h2>Votre demande est prête, il reste à la transmettre</h2>
+        <p class="lead">L’envoi en ligne n’est pas encore activé sur ce site. Appelez le restaurant au <a href="tel:+33142078199">01 42 07 81 99</a> avec ce récapitulatif sous les yeux.</p>
+        <pre class="recap" id="recap"></pre>
+        <div class="row"><a class="btn" href="tel:+33142078199">Appeler le 01 42 07 81 99</a><button class="btn ghost" id="copy" type="button">Copier le récapitulatif</button></div>
+        <p><button class="link" id="edit" type="button" style="background:none;border:0;padding:10px 0;font:600 17px var(--sans);color:inherit;text-decoration:underline;cursor:pointer">Modifier ma demande</button></p>
+      </div>
+    </div>
+    <aside class="stack">
+      <h2 style="font-size:clamp(28px,2.6vw,40px)">Venir ou appeler</h2>
+      <dl class="lines">
+        <div><dt>Téléphone</dt><dd><a href="tel:+33142078199">01 42 07 81 99</a></dd></div>
+        <div><dt>Adresse</dt><dd>141 rue Chéret<br>94000 Créteil<br><a href="https://www.google.com/maps/search/?api=1&query=Le%20141%2C%20141%20Rue%20Ch%C3%A9ret%2C%2094000%20Cr%C3%A9teil" target="_blank" rel="noopener">Itinéraire</a></dd></div>
+        <div><dt>Ouverture</dt><dd>Dès 11 h. Les horaires varient selon les jours : appelez avant de venir.</dd></div>
+        <div><dt>Livraison</dt><dd>De 18 h à 23 h<br><a href="https://www.ubereats.com/fr/store/le-141/blBn1KaIQSS8Q6YGZvwW6Q" target="_blank" rel="noopener">Uber Eats</a> ou <a href="https://deliveroo.fr/fr/menu/paris/creteil-echat-champeval/le-141-141-rue-cheret" target="_blank" rel="noopener">Deliveroo</a></dd></div>
+      </dl>
+      <figure><picture><img src="assets/img/facade-740.webp" srcset="assets/img/facade-740.webp 740w" sizes="(max-width:980px) 100vw, 34vw" width="740" height="532" alt="Façade du 141 : enseigne anthracite et chiffres jaunes" loading="lazy" decoding="async"></picture><figcaption>Repérez l’enseigne anthracite.</figcaption></figure>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="band dark">
+  <div class="foot-main">
+    <a class="logo" href="index.html" aria-label="Le 141, accueil"><span>Le</span><b>141</b></a>
+    <div><h2>Venir</h2><p>141 rue Chéret<br>94000 Créteil</p><p><a href="https://www.google.com/maps/search/?api=1&query=Le%20141%2C%20141%20Rue%20Ch%C3%A9ret%2C%2094000%20Cr%C3%A9teil" target="_blank" rel="noopener">Itinéraire</a></p><p><a href="tel:+33142078199">01 42 07 81 99</a></p></div>
+    <div><h2>Commander</h2><ul><li><a href="https://www.ubereats.com/fr/store/le-141/blBn1KaIQSS8Q6YGZvwW6Q" target="_blank" rel="noopener">Uber Eats</a></li><li><a href="https://deliveroo.fr/fr/menu/paris/creteil-echat-champeval/le-141-141-rue-cheret" target="_blank" rel="noopener">Deliveroo</a></li></ul><p class="small soft">Livraison de 18 h à 23 h</p></div>
+    <nav aria-label="Pied de page"><h2>Découvrir</h2><ul><li><a href="cuisine.html">Notre cuisine</a></li><li><a href="evenements.html">Événements privés</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="contact.html">Demander un devis</a></li></ul></nav>
+  </div>
+  <div class="legal"><p>Photos d’illustration, sauf la façade et la pizza en boîte, prises au 141.</p><p><a href="mentions.html">Mentions et données personnelles</a></p></div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

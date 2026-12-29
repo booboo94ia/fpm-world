@@ -1,0 +1,18 @@
+[
+ ["pizza141","plats","Une pizza du 141, prête à emporter",1],
+ ["four","ambiance","Une pizza devant la flamme du four"],
+ ["burger","plats","Burger et frites"],
+ ["facade","salle","La façade du 141, rue Chéret",1],
+ ["frites","plats","Cornet de frites"],
+ ["margherita","plats","Pizza margherita au basilic"],
+ ["salle","salle","Tables et suspensions dorées"],
+ ["tablee","ambiance","Une tablée partage burgers et frites"],
+ ["mains","equipe","Les mains en cuisine, au moment du dressage"],
+ ["wrap","plats","Galette roulée et garnie"],
+ ["banquet","evenements","Longue table dressée pour un mariage"],
+ ["verte","plats","Pizza aux feuilles vertes et au fromage frais"],
+ ["ballons","evenements","Ballons pour un anniversaire"],
+ ["partage","ambiance","Deux mains se servent une part de pizza"],
+ ["reception","evenements","Table fleurie pour une réception"],
+ ["sandwich","plats","Sandwich baguette et crudités"]
+]

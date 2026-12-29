@@ -1,0 +1,18 @@
+<section class="band dark" style="padding-top:clamp(130px,15vw,210px)">
+  <div class="head"><h1 style="font-size:clamp(46px,8vw,120px)">La galerie</h1><p class="soft">La façade et la pizza en boîte sont photographiées au 141. Les autres images illustrent l’univers de la maison.</p></div>
+  <div class="filters" role="group" aria-label="Filtrer les photos">
+    <button aria-pressed="true" data-f="">Tout</button><button aria-pressed="false" data-f="plats">Plats</button><button aria-pressed="false" data-f="salle">Salle</button><button aria-pressed="false" data-f="ambiance">Ambiance</button><button aria-pressed="false" data-f="evenements">Événements</button><button aria-pressed="false" data-f="equipe">Équipe</button>
+  </div>
+  <ul class="mos">
+{{galerie}}
+  </ul>
+</section>
+<dialog id="viewer" aria-label="Photo agrandie">
+  <div class="bar"><span id="pos"></span><button id="close">Fermer</button></div>
+  <img alt="">
+  <div class="bar"><button id="prev">Précédente</button><span id="cap" style="text-align:center"></span><button id="next">Suivante</button></div>
+</dialog>
+<section class="band cta">
+  <h2>Ça vous donne faim ?</h2>
+  <div class="row"><a class="btn" href="contact.html">Demander un devis</a><a class="btn ghost" href="cuisine.html">Lire la carte</a></div>
+</section>
