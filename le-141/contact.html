@@ -18,10 +18,12 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <a class="logo" href="index.html" aria-label="Le 141, accueil"><span>Le</span><b>141</b></a>
+  <button class="sens" id="sens" aria-pressed="false" aria-label="Activer le son et les sensations" hidden><i></i><i></i><i></i><i></i></button>
   <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><i></i><i></i></button>
   <nav class="nav" id="nav" aria-label="Navigation principale">
     <a href="index.html">Accueil</a>
     <a href="cuisine.html">Notre cuisine</a>
+    <a href="atelier.html">L’atelier</a>
     <a href="evenements.html">Événements privés</a>
     <a href="galerie.html">Galerie</a>
     <a class="btn" href="contact.html" aria-current="page">Demander un devis</a>
@@ -66,13 +68,14 @@
         <div><dt>Ouverture</dt><dd>Dès 11 h. Les horaires varient selon les jours : appelez avant de venir.</dd></div>
         <div><dt>Livraison</dt><dd>De 18 h à 23 h<br><a href="https://www.ubereats.com/fr/store/le-141/blBn1KaIQSS8Q6YGZvwW6Q" target="_blank" rel="noopener">Uber Eats</a> ou <a href="https://deliveroo.fr/fr/menu/paris/creteil-echat-champeval/le-141-141-rue-cheret" target="_blank" rel="noopener">Deliveroo</a></dd></div>
       </dl>
-      <figure><picture><img src="assets/img/facade-740.webp" srcset="assets/img/facade-740.webp 740w" sizes="(max-width:980px) 100vw, 34vw" width="740" height="532" alt="Façade du 141 : enseigne anthracite et chiffres jaunes" loading="lazy" decoding="async"></picture><figcaption>Repérez l’enseigne anthracite.</figcaption></figure>
+      <figure><picture><img src="assets/img/facade-740.webp" srcset="assets/img/facade-740.webp 740w" sizes="(max-width:1040px) 100vw, 34vw" width="740" height="532" alt="Façade du 141 : enseigne anthracite et chiffres jaunes" loading="lazy" decoding="async"></picture><figcaption>Repérez l’enseigne anthracite.</figcaption></figure>
     </aside>
   </div>
 </section>
 <section class="dark rue">
   <div class="scene" data-scene="facade" role="img" aria-label="La façade du 141 en 3D, enseigne allumée"><picture><img src="assets/img/facade-740.webp" srcset="assets/img/facade-740.webp 740w" sizes="100vw" width="740" height="532" alt="" loading="lazy" decoding="async"></picture></div>
-  <div class="legende"><h2>Cherchez les chiffres dorés</h2><p class="soft">Façade modélisée d’après l’enseigne réelle. Faites-la tourner.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Le%20141%2C%20141%20Rue%20Ch%C3%A9ret%2C%2094000%20Cr%C3%A9teil" target="_blank" rel="noopener">Ouvrir l’itinéraire</a></div>
+  <div class="horloge" id="horloge" hidden><p><output id="heure-txt" for="heure"></output><span id="heure-dit"></span></p><label class="vh" for="heure">Heure de la journée</label><input type="range" id="heure" min="0" max="23.98" step="any"><button class="txt" id="maintenant" hidden>Revenir à maintenant</button></div>
+  <div class="legende"><h2>Cherchez les chiffres dorés</h2><p class="soft">Façade modélisée d’après l’enseigne réelle. Faites-la tourner, et choisissez l’heure.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Le%20141%2C%20141%20Rue%20Ch%C3%A9ret%2C%2094000%20Cr%C3%A9teil" target="_blank" rel="noopener">Ouvrir l’itinéraire</a></div>
 </section>
 
 </main>
@@ -81,7 +84,7 @@
     <a class="logo" href="index.html" aria-label="Le 141, accueil"><span>Le</span><b>141</b></a>
     <div><h2>Venir</h2><p>141 rue Chéret<br>94000 Créteil</p><p><a href="https://www.google.com/maps/search/?api=1&query=Le%20141%2C%20141%20Rue%20Ch%C3%A9ret%2C%2094000%20Cr%C3%A9teil" target="_blank" rel="noopener">Itinéraire</a></p><p><a href="tel:+33142078199">01 42 07 81 99</a></p></div>
     <div><h2>Commander</h2><ul><li><a href="https://www.ubereats.com/fr/store/le-141/blBn1KaIQSS8Q6YGZvwW6Q" target="_blank" rel="noopener">Uber Eats</a></li><li><a href="https://deliveroo.fr/fr/menu/paris/creteil-echat-champeval/le-141-141-rue-cheret" target="_blank" rel="noopener">Deliveroo</a></li></ul><p class="small soft">Livraison de 18 h à 23 h</p></div>
-    <nav aria-label="Pied de page"><h2>Découvrir</h2><ul><li><a href="cuisine.html">Notre cuisine</a></li><li><a href="evenements.html">Événements privés</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="contact.html">Demander un devis</a></li></ul></nav>
+    <nav aria-label="Pied de page"><h2>Découvrir</h2><ul><li><a href="cuisine.html">Notre cuisine</a></li><li><a href="atelier.html">L’atelier</a></li><li><a href="evenements.html">Événements privés</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="contact.html">Demander un devis</a></li></ul></nav>
   </div>
   <div class="legal"><p>Photos d’illustration, sauf la façade et la pizza en boîte, prises au 141.</p><p><a href="mentions.html">Mentions et données personnelles</a></p></div>
 </footer>

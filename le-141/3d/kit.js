@@ -68,7 +68,7 @@ export const scene = (el, { fov = 32, chaud, ombre, tourne = true, env = 1 } = {
     id = 0; if (!vu || document.hidden || arret) return;
     const dt = Math.min(.05, (now - av) / 1000 || .016); av = now; if (!calme) e.t += dt;
     if (tourne && !e.tenu()) { e.ry += e.vy; e.vy *= .94; }
-    e.maj && e.maj(e.t, dt); r.render(s, c);
+    e.maj && e.maj(e.t, dt); e.dessine ? e.dessine() : r.render(s, c);
     if (!calme || Math.abs(e.vy) > .0005) id = requestAnimationFrame(image);
   };
   const reveil = e.reveil = () => { if (!id) id = requestAnimationFrame(image); };

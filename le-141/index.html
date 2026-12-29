@@ -18,10 +18,12 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <a class="logo" href="index.html" aria-label="Le 141, accueil"><span>Le</span><b>141</b></a>
+  <button class="sens" id="sens" aria-pressed="false" aria-label="Activer le son et les sensations" hidden><i></i><i></i><i></i><i></i></button>
   <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><i></i><i></i></button>
   <nav class="nav" id="nav" aria-label="Navigation principale">
     <a href="index.html" aria-current="page">Accueil</a>
     <a href="cuisine.html">Notre cuisine</a>
+    <a href="atelier.html">L’atelier</a>
     <a href="evenements.html">Événements privés</a>
     <a href="galerie.html">Galerie</a>
     <a class="btn" href="contact.html">Demander un devis</a>
@@ -52,13 +54,13 @@
 
 <section class="dark piste" id="tunisienne">
   <div class="pin">
-    <div class="scene" data-scene="composer" role="img" aria-label="Une pizza Tunisienne en 3D, qui se compose ingrédient par ingrédient"><picture><img src="assets/img/part-1600.webp" srcset="assets/img/part-800.webp 800w, assets/img/part-1600.webp 1600w" sizes="(max-width:980px) 100vw, 60vw" width="2000" height="1333" alt="" loading="lazy" decoding="async"></picture></div>
+    <div class="scene" data-scene="composer" role="img" aria-label="Une pizza Tunisienne en 3D, qui se compose ingrédient par ingrédient"><picture><img src="assets/img/part-1600.webp" srcset="assets/img/part-800.webp 800w, assets/img/part-1600.webp 1600w" sizes="(max-width:1040px) 100vw, 60vw" width="2000" height="1333" alt="" loading="lazy" decoding="async"></picture></div>
     <div class="recette">
       <h2>De la harissa dans la pizza</h2>
       <ol>
         <li data-etape>La pâte</li><li data-etape>Sauce tomate</li><li data-etape>Mozzarella</li><li data-etape>Viande hachée</li><li data-etape>Poivrons</li><li data-etape>Harissa</li><li data-etape>Un œuf</li>
       </ol>
-      <p><a class="link" href="cuisine.html">Lire la carte</a></p>
+      <div class="row"><a class="btn" href="atelier.html">Composer la vôtre</a><a class="btn ghost" href="cuisine.html">Lire la carte</a></div>
     </div>
   </div>
 </section>
@@ -75,7 +77,7 @@
 
 <section class="band dark">
   <div class="duo">
-    <figure><picture class="unveil"><img src="assets/img/mains-1600.webp" srcset="assets/img/mains-800.webp 800w, assets/img/mains-1600.webp 1600w" sizes="(max-width:980px) 100vw, 58vw" width="2000" height="1108" alt="Des mains dressent un plat sous la lampe de la cuisine" loading="lazy" decoding="async"></picture><figcaption>Photo d’illustration.</figcaption></figure>
+    <figure><picture class="unveil"><img src="assets/img/mains-1600.webp" srcset="assets/img/mains-800.webp 800w, assets/img/mains-1600.webp 1600w" sizes="(max-width:1040px) 100vw, 58vw" width="2000" height="1108" alt="Des mains dressent un plat sous la lampe de la cuisine" loading="lazy" decoding="async"></picture><figcaption>Photo d’illustration.</figcaption></figure>
     <div class="stack">
       <h2>Vous choisissez, la cuisine assemble</h2>
       <p class="lead">Une viande ou deux, la sauce, le format : les tacos se composent à votre goût, et le reste de la carte suit la même idée.</p>
@@ -86,7 +88,7 @@
 
 <section class="band">
   <div class="duo bleed flip">
-    <figure><picture class="unveil"><img src="assets/img/tablee-1600.webp" srcset="assets/img/tablee-800.webp 800w, assets/img/tablee-1600.webp 1600w" sizes="(max-width:980px) 100vw, 60vw" width="2000" height="1500" alt="Vue de dessus d’une tablée qui partage burgers et frites" loading="lazy" decoding="async"></picture></figure>
+    <figure><picture class="unveil"><img src="assets/img/tablee-1600.webp" srcset="assets/img/tablee-800.webp 800w, assets/img/tablee-1600.webp 1600w" sizes="(max-width:1040px) 100vw, 60vw" width="2000" height="1500" alt="Vue de dessus d’une tablée qui partage burgers et frites" loading="lazy" decoding="async"></picture></figure>
     <div class="stack">
       <h2>Vous êtes nombreux ? Parlons-en</h2>
       <p class="lead">Anniversaire, repas d’équipe ou grande réception : dites-nous combien vous serez, on établit un devis.</p>
@@ -119,7 +121,7 @@
     <a class="logo" href="index.html" aria-label="Le 141, accueil"><span>Le</span><b>141</b></a>
     <div><h2>Venir</h2><p>141 rue Chéret<br>94000 Créteil</p><p><a href="https://www.google.com/maps/search/?api=1&query=Le%20141%2C%20141%20Rue%20Ch%C3%A9ret%2C%2094000%20Cr%C3%A9teil" target="_blank" rel="noopener">Itinéraire</a></p><p><a href="tel:+33142078199">01 42 07 81 99</a></p></div>
     <div><h2>Commander</h2><ul><li><a href="https://www.ubereats.com/fr/store/le-141/blBn1KaIQSS8Q6YGZvwW6Q" target="_blank" rel="noopener">Uber Eats</a></li><li><a href="https://deliveroo.fr/fr/menu/paris/creteil-echat-champeval/le-141-141-rue-cheret" target="_blank" rel="noopener">Deliveroo</a></li></ul><p class="small soft">Livraison de 18 h à 23 h</p></div>
-    <nav aria-label="Pied de page"><h2>Découvrir</h2><ul><li><a href="cuisine.html">Notre cuisine</a></li><li><a href="evenements.html">Événements privés</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="contact.html">Demander un devis</a></li></ul></nav>
+    <nav aria-label="Pied de page"><h2>Découvrir</h2><ul><li><a href="cuisine.html">Notre cuisine</a></li><li><a href="atelier.html">L’atelier</a></li><li><a href="evenements.html">Événements privés</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="contact.html">Demander un devis</a></li></ul></nav>
   </div>
   <div class="legal"><p>Photos d’illustration, sauf la façade et la pizza en boîte, prises au 141.</p><p><a href="mentions.html">Mentions et données personnelles</a></p></div>
 </footer>

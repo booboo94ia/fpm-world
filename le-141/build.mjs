@@ -23,11 +23,12 @@ const slug = t => t.normalize("NFD").replace(/[^\w]+/g, "-").toLowerCase().repla
 const cartes = () => `<div class="tabs" role="tablist" aria-label="Familles de plats">${carte.map(c => `<button role="tab" id="t-${slug(c.nom)}" aria-controls="p-${slug(c.nom)}">${c.nom}</button>`).join("")}</div>
 ${carte.map(c => `<div role="tabpanel" id="p-${slug(c.nom)}" aria-labelledby="t-${slug(c.nom)}"><ul class="dishes">${c.plats.map(([n, d]) => `<li><div><h3>${n}</h3><p>${d}</p></div><button class="add" data-dish="${n}" aria-pressed="false" aria-label="${n} : ajouter à ma demande de devis">Ajouter</button></li>`).join("")}</ul></div>`).join("\n")}`;
 const galerie = () => JSON.parse(rd("galerie.json")).map(([n, c, alt, vrai]) =>
-  `<li data-c="${c}" data-full="assets/img/${n}-${sizes[n].ws.at(-1)}.webp" data-cap="${alt}${vrai ? "" : " (photo d’illustration)"}"><button aria-label="Agrandir : ${alt}">${img(n, alt, { s: "(max-width:980px) 50vw, 33vw" })}</button></li>`).join("\n");
+  `<li data-c="${c}" data-full="assets/img/${n}-${sizes[n].ws.at(-1)}.webp" data-cap="${alt}${vrai ? "" : " (photo d’illustration)"}"><button aria-label="Agrandir : ${alt}">${img(n, alt, { s: "(max-width:1040px) 50vw, 33vw" })}</button></li>`).join("\n");
 
 const pages = {
   "index.html": ["Accueil", "Le 141 à Créteil : pizzas, tacos et spécialités tunisiennes", "Pizzas, sandwichs, tacos et spécialités tunisiennes au 141 rue Chéret, à Créteil. Sur place, à emporter, en livraison, et sur devis pour vos événements."],
   "cuisine.html": ["Notre cuisine", "Notre cuisine : la carte du 141, Créteil", "Mlewi, makloub, chapati, pizzas, tacos et burgers : la carte du 141 et ses spécialités tunisiennes. Composez votre sélection et demandez un devis."],
+  "atelier.html": ["L’atelier", "L’atelier : composez votre pizza en 3D, Le 141, Créteil", "Garnissez, faites cuire et découpez votre pizza en 3D, puis joignez-la à votre demande de devis au 141, à Créteil."],
   "evenements.html": ["Événements privés", "Événements privés et repas de groupe : Le 141, Créteil", "Mariage, anniversaire, réception, dîner professionnel ou séminaire : demandez un devis au 141, à Créteil."],
   "galerie.html": ["Galerie", "Galerie photo : Le 141, Créteil", "Les plats, l’adresse et l’ambiance du 141, restaurant à Créteil."],
   "contact.html": ["Contact et devis", "Demander un devis : Le 141, Créteil", "Décrivez votre événement au 141 : date, nombre de convives, budget. Adresse, téléphone et accès au restaurant de Créteil."],
@@ -48,6 +49,7 @@ const body = f => typo(rd("pages/" + f)
 const header = f => `<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <a class="logo" href="index.html" aria-label="Le 141, accueil"><span>Le</span><b>141</b></a>
+  <button class="sens" id="sens" aria-pressed="false" aria-label="Activer le son et les sensations" hidden><i></i><i></i><i></i><i></i></button>
   <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><i></i><i></i></button>
   <nav class="nav" id="nav" aria-label="Navigation principale">
     ${navs.map(([h, p]) => `<a href="${h}"${h === f ? ' aria-current="page"' : ""}>${p[0]}</a>`).join("\n    ")}
@@ -109,7 +111,7 @@ if (k > 0) {
   const css = rd("assets/site.css").replace(/url\((fonts\/[\w.]+)\)/g, (_, f) => `url(${b64("assets/" + f, "font/woff2")})`);
   const views = Object.keys(pages).map(f => `<div class="vue" data-v="${f}" hidden>${small(body(f))}</div>`).join("\n");
   fs.writeFileSync(process.argv[k + 1], `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Le 141, Créteil</title><style>${css}</style><script>document.documentElement.classList.add("js")</script></head><body>${header("")}<main id="contenu">${views}</main>${footer}
-<script>window.SANS_3D=1;${rd("assets/config.js")}
+<script>window.SANS_3D=1;if(document.createElement("canvas").getContext("webgl2"))document.documentElement.classList.add("charge3d");${rd("assets/config.js")}
 const I=${JSON.stringify(imgs)};
 document.querySelectorAll("[data-i]").forEach(e=>{const u=I[e.dataset.i];if(e.tagName==="IMG")e.src=u;else e.dataset.full=u});
 const go=h=>{const [f,q]=h.split("?");document.querySelectorAll(".vue").forEach(v=>v.hidden=v.dataset.v!==f);document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")===f?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo({top:0,behavior:"instant"});if(q)dispatchEvent(new CustomEvent("prefill",{detail:q}));dispatchEvent(new Event("pageshow"))};

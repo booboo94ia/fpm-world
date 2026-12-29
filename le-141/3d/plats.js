@@ -6,12 +6,12 @@ const teinte = (k, a, b, t) => k.set(a).lerp(tmp.set(b), clamp(t)); const tmp = 
 const semis = (g, m, liste) => { const o = new T.InstancedMesh(g, m, liste.length), d = new T.Object3D(); liste.forEach((p, i) => { d.position.set(p.x, p.y, p.z); d.rotation.set(p.a || 0, p.b || 0, p.c || 0); d.scale.set(p.s, p.sy || p.s, p.s); d.updateMatrix(); o.setMatrixAt(i, d.matrix); if (p.k) o.setColorAt(i, tmp.set(p.k)); }); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; return o; };
 const couche = (...x) => { const g = new T.Group(); g.add(...x); return g; };
 
-export const pizza = () => {
-  const R = 2, h = des(141);
-  /* pâte : bord soufflé et taches de cuisson */
-  const prof = [[0, -.09], [1.5, -.09], [1.86, -.07], [1.99, .02], [2.02, .13], [1.97, .25], [1.86, .31], [1.74, .28], [1.66, .17], [1.6, .07], [1.2, .05], [.6, .05], [0, .05]];
-  const c = new T.SplineCurve(prof.map(p => new T.Vector2(Math.max(0, p[0]), p[1])));
-  const pate = mesh(modele(new T.LatheGeometry(c.getPoints(70), 200), v => {
+/* pâte : bord soufflé et taches de cuisson */
+export const PROFIL = [[0, -.09], [1.5, -.09], [1.86, -.07], [1.99, .02], [2.02, .13], [1.97, .25], [1.86, .31], [1.74, .28], [1.66, .17], [1.6, .07], [1.2, .05], [.6, .05], [0, .05]];
+export { faitPate as pate };
+const faitPate = () => {
+  const c = new T.SplineCurve(PROFIL.map(p => new T.Vector2(Math.max(0, p[0]), p[1])));
+  return mesh(modele(new T.LatheGeometry(c.getPoints(70), 200), v => {
     const r = Math.hypot(v.x, v.z), a = Math.atan2(v.z, v.x), b = clamp((r - 1.45) / .4);
     const n = fbm(Math.cos(a) * 3.2 + 9, Math.sin(a) * 3.2 + 9, 2) - .5;
     v.y += v.y > .06 ? b * n * .3 : 0; const k = 1 + b * n * .1; v.x *= k; v.z *= k; v.y += b * (fbm(v.x * 7, v.y * 7, v.z * 7) - .5) * .05;
@@ -20,6 +20,13 @@ export const pizza = () => {
     teinte(k, 0xe9bf7d, 0xb8702c, (n - .34) * 2.3 + clamp((v.y - .1) * 1.6));
     const br = bruit(v.x * 3.7 + 20, v.y * 3, v.z * 3.7); if (r > 1.6) k.lerp(tmp.set(0x2a150a), doux(clamp((br - .66) * 5)) * .9);
   }), mat(0xffffff, .82, { vertexColors: true, sheen: .3, sheenColor: new T.Color(0xffd9a0) }));
+};
+export const grain = () => modele(new T.SphereGeometry(.1, 22, 16), v => { const n = 1 + (fbm(v.x * 16 + 4, v.y * 16, v.z * 16) - .5) * 1.1; v.multiplyScalar(n); });
+export const arc = a => { const g = new T.TorusGeometry(.24, .045, 10, 40, a); g.scale(1, 1, 1.5); return modele(g, v => { const t = Math.atan2(v.y, v.x), k = 1 + Math.cos(t * 4) * .1; v.x *= k; v.y *= k; }); };
+
+export const pizza = () => {
+  const R = 2, h = des(141);
+  const pate = faitPate();
   const sauce = mesh(modele(disque(1.67), v => { const r = Math.hypot(v.x, v.z), a = Math.atan2(v.z, v.x); const k = 1 + (fbm(Math.cos(a) * 3, Math.sin(a) * 3, 4) - .5) * .13 * (r / 1.67); v.x *= k; v.z *= k; v.y = .075 + fbm(v.x * 4, v.z * 4) * .05 - (r > 1.6 ? .03 : 0); },
     (v, k) => teinte(k, 0x9c2410, 0x5e1206, fbm(v.x * 5, v.z * 5, 3) * 1.5 - .4)), mat(0xffffff, .34, { vertexColors: true, clearcoat: .5, clearcoatRoughness: .3 }));
   /* mozzarella : flaques fondues, bords ronds, dessus doré */
@@ -31,9 +38,8 @@ export const pizza = () => {
   from.material.alphaTest = .5; from.material.alphaMap = null;
   { const g = from.geometry, p = g.attributes.position, ix = g.index.array, k = []; for (let i = 0; i < ix.length; i += 3) if ((p.getY(ix[i]) + p.getY(ix[i + 1]) + p.getY(ix[i + 2])) / 3 > .062) k.push(ix[i], ix[i + 1], ix[i + 2]); g.setIndex(k); from.material.side = T.DoubleSide; from.material.transparent = false; }
   const pose = (n, rm, f) => Array.from({ length: n }, (_, i) => { const a = i * 2.39996 + h() * .5, r = Math.sqrt((i + .6) / n) * rm; return f(Math.cos(a) * r, Math.sin(a) * r, i); });
-  const grain = modele(new T.SphereGeometry(.1, 22, 16), v => { const n = 1 + (fbm(v.x * 16 + 4, v.y * 16, v.z * 16) - .5) * 1.1; v.multiplyScalar(n); });
-  const viande = semis(grain, mat(0xffffff, .62, { clearcoat: .25 }), pose(120, 1.48, (x, z) => ({ x, y: .19 + h() * .05, z, a: h() * 6, b: h() * 6, s: .55 + h() * .75, k: [0x6b3a1e, 0x54290f, 0x7d4a28][h() * 3 | 0] })));
-  const arc = a => { const g = new T.TorusGeometry(.24, .045, 10, 40, a); g.scale(1, 1, 1.5); return modele(g, v => { const t = Math.atan2(v.y, v.x), k = 1 + Math.cos(t * 4) * .1; v.x *= k; v.y *= k; }); };
+  const grumeau = grain();
+  const viande = semis(grumeau, mat(0xffffff, .62, { clearcoat: .25 }), pose(120, 1.48, (x, z) => ({ x, y: .19 + h() * .05, z, a: h() * 6, b: h() * 6, s: .55 + h() * .75, k: [0x6b3a1e, 0x54290f, 0x7d4a28][h() * 3 | 0] })));
   const poivrons = couche(...[[0xc22412, 9, 0], [0x3f7a24, 9, .7], [0xe4a21a, 7, 1.4]].map(([col, n, dec]) => semis(arc(3.6 + dec * .5), mat(col, .28, { clearcoat: .7, clearcoatRoughness: .2 }), pose(n, 1.4, (x, z) => { const a = dec * 1.5, X = x * Math.cos(a) - z * Math.sin(a), Z = x * Math.sin(a) + z * Math.cos(a); return { x: X, y: .27 + h() * .04, z: Z, a: Math.PI / 2 + (h() - .5) * .35, c: h() * 6, s: .8 + h() * .35 }; }))));
   /* harissa : un filet versé en spirale */
   const pts = []; for (let i = 0; i <= 150; i++) { const q = i / 150, a = q * TAU * 3.6, r = .5 + q * .93 + Math.sin(i * .8) * .07; pts.push(new T.Vector3(Math.cos(a) * r, .29 + Math.sin(i * 1.7) * .018, Math.sin(a) * r)); }

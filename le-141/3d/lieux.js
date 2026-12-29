@@ -62,7 +62,7 @@ export const facade = () => {
   const devant = new T.PointLight(0xffb850, 14, 7, 1.8); devant.position.set(0, 2.5, 1.7); g.add(devant);
   const verre = new T.Mesh(new T.PlaneGeometry(W - .3, 2.5), mat(0xffffff, .05, { transparent: true, opacity: .1, metalness: .2 })); verre.position.set(0, 1.35, .04); g.add(verre);
   /* trottoir et terrasse */
-  b(12, .1, 4.6, 0, -.05, 2, mat(0x2b2826, .85)); b(12, .16, .25, 0, -.06, 4.35, mat(0x55514c, .8));
+  b(140, .1, 60, 0, -.2, 10, mat(0x1b1a19, .95)); b(12, .1, 4.6, 0, -.05, 2, mat(0x2b2826, .85)); b(12, .16, .25, 0, -.06, 4.35, mat(0x55514c, .8));
   for (const x of [-2.5, 2.6]) { b(.8, .04, .8, x, .74, 1.9, mat(OR, .35, { metalness: .8 })); g.add(mesh(new T.CylinderGeometry(.035, .05, .74, 14), cadre, x, .37, 1.9), mesh(new T.CylinderGeometry(.26, .28, .03, 30), cadre, x, .02, 1.9)); for (const s of [-1, 1]) { b(.4, .04, .4, x + s * .78, .46, 1.9, cadre); b(.04, .44, .4, x + s * .97, .68, 1.9, cadre); for (const a of [-.17, .17]) for (const c of [-.17, .17]) b(.025, .46, .025, x + s * .78 + a, .23, 1.9 + c, cadre); } }
-  g.position.y = -1.6; const o = new T.Group(); o.add(g); return o;
+  g.position.y = -1.6; const o = new T.Group(); o.add(g); const lampes = []; g.traverse(l => { if (l.isPointLight) { l.userData.i = l.intensity; lampes.push(l); } }); o.userData = { lampes, enseigne: n.material }; return o;
 };

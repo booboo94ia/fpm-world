@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’atelier : composez votre pizza en 3D, Le 141, Créteil</title>
+<meta name="description" content="Garnissez, faites cuire et découpez votre pizza en 3D, puis joignez-la à votre demande de devis au 141, à Créteil.">
+<meta name="theme-color" content="#101010">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le 141">
+<meta property="og:title" content="L’atelier : composez votre pizza en 3D, Le 141, Créteil"><meta property="og:description" content="Garnissez, faites cuire et découpez votre pizza en 3D, puis joignez-la à votre demande de devis au 141, à Créteil.">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Le 141, accueil"><span>Le</span><b>141</b></a>
+  <button class="sens" id="sens" aria-pressed="false" aria-label="Activer le son et les sensations" hidden><i></i><i></i><i></i><i></i></button>
+  <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><i></i><i></i></button>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="cuisine.html">Notre cuisine</a>
+    <a href="atelier.html" aria-current="page">L’atelier</a>
+    <a href="evenements.html">Événements privés</a>
+    <a href="galerie.html">Galerie</a>
+    <a class="btn" href="contact.html">Demander un devis</a>
+  </nav>
+</header>
+<main id="contenu">
+<section class="dark atelier">
+  <div class="scene" data-scene="atelier" role="img" aria-label="Votre pizza en 3D"></div>
+  <div class="etabli">
+    <p id="at-dit" role="status">Glissez sur la pâte pour garnir.</p>
+    <div data-pas="0">
+      <h1 id="at-titre0" tabindex="-1">Faites votre pizza</h1>
+      <div id="at-ing" role="group" aria-label="Ingrédient à poser">
+        <button aria-pressed="false" data-i="sauce">Sauce tomate</button><button aria-pressed="true" data-i="mozza">Mozzarella</button><button aria-pressed="false" data-i="viande">Viande hachée</button><button aria-pressed="false" data-i="poivron">Poivrons</button><button aria-pressed="false" data-i="champi">Champignons</button><button aria-pressed="false" data-i="oignon">Oignons</button><button aria-pressed="false" data-i="olive">Olives</button><button aria-pressed="false" data-i="harissa">Harissa</button><button aria-pressed="false" data-i="oeuf">Œuf</button>
+      </div>
+      <div class="row"><button class="btn" id="at-cuire" disabled>Enfourner</button><button class="btn ghost" id="at-pluie">En mettre partout</button></div>
+      <button class="txt" id="at-vider">Tout enlever</button>
+    </div>
+    <div data-pas="1" hidden>
+      <h2 id="at-titre1" tabindex="-1">Remontez le temps</h2>
+      <p class="lead" id="at-etat" aria-live="polite">Crue</p>
+      <label for="at-temps">Temps de cuisson</label>
+      <input type="range" id="at-temps" min="0" max="100" value="0">
+      <div class="row"><button class="btn" id="at-couper">Sortir du four</button><button class="btn ghost at-retour">Ajouter des ingrédients</button></div>
+    </div>
+    <div data-pas="2" hidden>
+      <h2 id="at-titre2" tabindex="-1">À partager</h2>
+      <label for="at-parts"><output id="at-nparts">8</output> parts</label>
+      <input type="range" id="at-parts" min="2" max="12" value="8">
+      <label for="at-nom">Son nom</label>
+      <input id="at-nom" maxlength="28" autocomplete="off">
+      <div class="row"><button class="btn" id="at-ajout">Ajouter à ma demande</button><button class="btn ghost at-retour">Remettre au four</button></div>
+      <p id="at-fini" role="status" hidden>C’est noté dans votre demande. <a href="contact.html">Demander un devis</a></p>
+      <p class="small soft">Une création hors carte : le restaurant vous dira si elle est réalisable.</p>
+    </div>
+    <p class="small soft">Dans votre pizza : <span id="at-recette"></span></p>
+  </div>
+  <div class="sans3d"><h2>L’atelier a besoin de la 3D</h2><p>Votre navigateur ne l’affiche pas. La carte, elle, est toujours là.</p><a class="btn" href="cuisine.html">Voir la carte</a></div>
+</section>
+
+</main>
+<footer class="band dark">
+  <div class="foot-main">
+    <a class="logo" href="index.html" aria-label="Le 141, accueil"><span>Le</span><b>141</b></a>
+    <div><h2>Venir</h2><p>141 rue Chéret<br>94000 Créteil</p><p><a href="https://www.google.com/maps/search/?api=1&query=Le%20141%2C%20141%20Rue%20Ch%C3%A9ret%2C%2094000%20Cr%C3%A9teil" target="_blank" rel="noopener">Itinéraire</a></p><p><a href="tel:+33142078199">01 42 07 81 99</a></p></div>
+    <div><h2>Commander</h2><ul><li><a href="https://www.ubereats.com/fr/store/le-141/blBn1KaIQSS8Q6YGZvwW6Q" target="_blank" rel="noopener">Uber Eats</a></li><li><a href="https://deliveroo.fr/fr/menu/paris/creteil-echat-champeval/le-141-141-rue-cheret" target="_blank" rel="noopener">Deliveroo</a></li></ul><p class="small soft">Livraison de 18 h à 23 h</p></div>
+    <nav aria-label="Pied de page"><h2>Découvrir</h2><ul><li><a href="cuisine.html">Notre cuisine</a></li><li><a href="atelier.html">L’atelier</a></li><li><a href="evenements.html">Événements privés</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="contact.html">Demander un devis</a></li></ul></nav>
+  </div>
+  <div class="legal"><p>Photos d’illustration, sauf la façade et la pizza en boîte, prises au 141.</p><p><a href="mentions.html">Mentions et données personnelles</a></p></div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

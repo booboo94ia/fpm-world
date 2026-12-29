@@ -1,0 +1,33 @@
+<section class="dark atelier">
+  <div class="scene" data-scene="atelier" role="img" aria-label="Votre pizza en 3D"></div>
+  <div class="etabli">
+    <p id="at-dit" role="status">Glissez sur la pâte pour garnir.</p>
+    <div data-pas="0">
+      <h1 id="at-titre0" tabindex="-1">Faites votre pizza</h1>
+      <div id="at-ing" role="group" aria-label="Ingrédient à poser">
+        <button aria-pressed="false" data-i="sauce">Sauce tomate</button><button aria-pressed="true" data-i="mozza">Mozzarella</button><button aria-pressed="false" data-i="viande">Viande hachée</button><button aria-pressed="false" data-i="poivron">Poivrons</button><button aria-pressed="false" data-i="champi">Champignons</button><button aria-pressed="false" data-i="oignon">Oignons</button><button aria-pressed="false" data-i="olive">Olives</button><button aria-pressed="false" data-i="harissa">Harissa</button><button aria-pressed="false" data-i="oeuf">Œuf</button>
+      </div>
+      <div class="row"><button class="btn" id="at-cuire" disabled>Enfourner</button><button class="btn ghost" id="at-pluie">En mettre partout</button></div>
+      <button class="txt" id="at-vider">Tout enlever</button>
+    </div>
+    <div data-pas="1" hidden>
+      <h2 id="at-titre1" tabindex="-1">Remontez le temps</h2>
+      <p class="lead" id="at-etat" aria-live="polite">Crue</p>
+      <label for="at-temps">Temps de cuisson</label>
+      <input type="range" id="at-temps" min="0" max="100" value="0">
+      <div class="row"><button class="btn" id="at-couper">Sortir du four</button><button class="btn ghost at-retour">Ajouter des ingrédients</button></div>
+    </div>
+    <div data-pas="2" hidden>
+      <h2 id="at-titre2" tabindex="-1">À partager</h2>
+      <label for="at-parts"><output id="at-nparts">8</output> parts</label>
+      <input type="range" id="at-parts" min="2" max="12" value="8">
+      <label for="at-nom">Son nom</label>
+      <input id="at-nom" maxlength="28" autocomplete="off">
+      <div class="row"><button class="btn" id="at-ajout">Ajouter à ma demande</button><button class="btn ghost at-retour">Remettre au four</button></div>
+      <p id="at-fini" role="status" hidden>C’est noté dans votre demande. <a href="contact.html">Demander un devis</a></p>
+      <p class="small soft">Une création hors carte : le restaurant vous dira si elle est réalisable.</p>
+    </div>
+    <p class="small soft">Dans votre pizza : <span id="at-recette"></span></p>
+  </div>
+  <div class="sans3d"><h2>L’atelier a besoin de la 3D</h2><p>Votre navigateur ne l’affiche pas. La carte, elle, est toujours là.</p><a class="btn" href="cuisine.html">Voir la carte</a></div>
+</section>

@@ -23,7 +23,7 @@
   burger.addEventListener("click", () => menu(burger.getAttribute("aria-expanded") !== "true"));
   $$(".nav a").forEach(a => a.addEventListener("click", () => menu(false)));
   addEventListener("keydown", e => { if (e.key === "Escape" && top.classList.contains("open")) { menu(false); burger.focus(); } });
-  matchMedia("(min-width:981px)").addEventListener("change", e => e.matches && menu(false));
+  matchMedia("(min-width:1041px)").addEventListener("change", e => e.matches && menu(false));
 
   /* Photos dévoilées au défilement */
   if ("IntersectionObserver" in window) {
@@ -42,8 +42,9 @@
   if ($("[data-scene]") && !window.SANS_3D && !navigator.connection?.saveData) {
     const essai = document.createElement("canvas"), gl = essai.getContext("webgl2");
     if (gl) {
+      document.documentElement.classList.add("charge3d");
       gl.getExtension("WEBGL_lose_context")?.loseContext();
-      const go = () => { const s = document.createElement("script"); s.src = "assets/3d.js"; document.body.append(s); };
+      const go = () => { const s = document.createElement("script"); s.src = "assets/3d.js"; s.onerror = () => document.documentElement.classList.remove("charge3d"); document.body.append(s); };
       document.readyState === "complete" ? go() : addEventListener("load", go);
     }
   }
@@ -79,6 +80,7 @@
     picks.set(l.includes(d) ? l.filter(x => x !== d) : [...l, d]); paint();
   }));
   paint(); addEventListener("pageshow", paint);
+  document.addEventListener("creation", e => { picks.set([...picks.get().filter(x => x !== e.detail), e.detail]); paint(); });
 
   /* Galerie : filtres et visionneuse */
   const box = $("#viewer");

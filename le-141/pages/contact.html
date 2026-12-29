@@ -36,11 +36,12 @@
         <div><dt>Ouverture</dt><dd>Dès 11 h. Les horaires varient selon les jours : appelez avant de venir.</dd></div>
         <div><dt>Livraison</dt><dd>De 18 h à 23 h<br><a href="{{UBER}}" target="_blank" rel="noopener">Uber Eats</a> ou <a href="{{ROO}}" target="_blank" rel="noopener">Deliveroo</a></dd></div>
       </dl>
-      <figure>{{img facade "Façade du 141 : enseigne anthracite et chiffres jaunes" {"s":"(max-width:980px) 100vw, 34vw"}}}<figcaption>Repérez l’enseigne anthracite.</figcaption></figure>
+      <figure>{{img facade "Façade du 141 : enseigne anthracite et chiffres jaunes" {"s":"(max-width:1040px) 100vw, 34vw"}}}<figcaption>Repérez l’enseigne anthracite.</figcaption></figure>
     </aside>
   </div>
 </section>
 <section class="dark rue">
   <div class="scene" data-scene="facade" role="img" aria-label="La façade du 141 en 3D, enseigne allumée">{{img facade "" {"s":"100vw"}}}</div>
-  <div class="legende"><h2>Cherchez les chiffres dorés</h2><p class="soft">Façade modélisée d’après l’enseigne réelle. Faites-la tourner.</p><a class="btn" href="{{MAPS}}" target="_blank" rel="noopener">Ouvrir l’itinéraire</a></div>
+  <div class="horloge" id="horloge" hidden><p><output id="heure-txt" for="heure"></output><span id="heure-dit"></span></p><label class="vh" for="heure">Heure de la journée</label><input type="range" id="heure" min="0" max="23.98" step="any"><button class="txt" id="maintenant" hidden>Revenir à maintenant</button></div>
+  <div class="legende"><h2>Cherchez les chiffres dorés</h2><p class="soft">Façade modélisée d’après l’enseigne réelle. Faites-la tourner, et choisissez l’heure.</p><a class="btn" href="{{MAPS}}" target="_blank" rel="noopener">Ouvrir l’itinéraire</a></div>
 </section>
