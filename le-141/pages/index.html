@@ -1,5 +1,6 @@
 <section class="hero dark">
   {{img four "Une pizza sort du four, devant la flamme" {"eager":true}}}
+  <div class="scene enseigne" data-scene="enseigne"></div>
   <h1>Le four est chaud, la table est à vous</h1>
   <div class="foot">
     <p class="lead">Pizzas, tacos et spécialités tunisiennes, au 141 rue Chéret à Créteil.</p>
@@ -19,13 +20,14 @@
   </div>
 </section>
 
-<section class="band dark">
-  <div class="duo bleed flip">
-    <figure>{{img part "Pizza au fromage gratiné, une part déjà détachée" {"s":"(max-width:980px) 100vw, 60vw","cls":"unveil"}}}</figure>
-    <div class="stack">
+<section class="dark piste" id="tunisienne">
+  <div class="pin">
+    <div class="scene" data-scene="composer" role="img" aria-label="Une pizza Tunisienne en 3D, qui se compose ingrédient par ingrédient">{{img part "" {"s":"(max-width:980px) 100vw, 60vw"}}}</div>
+    <div class="recette">
       <h2>De la harissa dans la pizza</h2>
-      <p class="lead">La Tunisienne résume la maison : sauce tomate, mozzarella, harissa, viande hachée, poivrons et un œuf.</p>
-      <p class="soft">L’enseigne l’annonce depuis la rue : pizza, sandwich, tacos, spécialité tunisienne. Tout se côtoie sur la même carte.</p>
+      <ol>
+        <li data-etape>La pâte</li><li data-etape>Sauce tomate</li><li data-etape>Mozzarella</li><li data-etape>Viande hachée</li><li data-etape>Poivrons</li><li data-etape>Harissa</li><li data-etape>Un œuf</li>
+      </ol>
       <p><a class="link" href="cuisine.html">Lire la carte</a></p>
     </div>
   </div>

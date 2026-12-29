@@ -4,6 +4,7 @@ Site statique en cinq pages, plus la page de confirmation et les mentions. Aucun
 
 - `pages/` : textes de chaque page. `carte.json` : les plats. `galerie.json` : les photos.
 - `build.mjs` : assemble les pages. Relancer `node build.mjs` après toute modification.
+- `3d/` : sources des scènes 3D (three.js, licence MIT). Après modification, dans un dossier où `three` et `esbuild` sont installés : `NODE_PATH=node_modules npx esbuild …/le-141/3d/index.js --bundle --minify --target=es2022 --outfile=…/le-141/assets/3d.js`.
 - `assets/config.js` : réglage de l'envoi des devis.
 
 ## Avant la mise en ligne

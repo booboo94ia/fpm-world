@@ -31,13 +31,30 @@
     $$(".unveil").forEach(el => { const p = el.parentElement; const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { el.classList.add("seen"); o.disconnect(); } }, { rootMargin: "0px 0px -8% 0px" }); o.observe(p); });
   } else $$(".unveil").forEach(el => el.classList.add("seen"));
 
+  /* Relief des photos sous la souris */
+  if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) $$(".plates li, .duo>figure").forEach(li => {
+    const p = $("picture", li);
+    li.addEventListener("pointermove", e => { const b = p.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; p.style.transform = `perspective(1000px) rotateY(${x * 11}deg) rotateX(${-y * 9}deg) translateZ(18px)`; });
+    li.addEventListener("pointerleave", () => p.style.transform = "");
+  });
+
+  /* Scènes 3D : chargées après la page, et seulement si l'appareil les accepte */
+  if ($("[data-scene]") && !window.SANS_3D && !navigator.connection?.saveData) {
+    const essai = document.createElement("canvas"), gl = essai.getContext("webgl2");
+    if (gl) {
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      const go = () => { const s = document.createElement("script"); s.src = "assets/3d.js"; document.body.append(s); };
+      document.readyState === "complete" ? go() : addEventListener("load", go);
+    }
+  }
+
   /* Carte : onglets et sélection */
   const tabs = $$("[role=tab]");
-  const show = t => tabs.forEach(b => {
+  const show = t => { document.dispatchEvent(new CustomEvent("famille", { detail: tabs.indexOf(t) })); tabs.forEach(b => {
     const on = b === t;
     b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
     document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
-  });
+  }); };
   tabs.forEach((b, i) => {
     b.addEventListener("click", () => show(b));
     b.addEventListener("keydown", e => {
@@ -79,6 +96,17 @@
       $$("#prev,#next").forEach(b => b.hidden = list.length < 2);
       if (!box.open) { box.showModal(); document.body.style.overflow = "hidden"; }
     };
+    /* Anneau en volume : les mêmes photos, à faire tourner */
+    const ring = $("#ring"), axe = ring.firstElementChild, N = 12, calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    let ang = 0, vit = 0, x1 = null, bouge = 0, vu = false, tic = 0;
+    items.slice(0, N).forEach((li, i) => { const im = $("img", li).cloneNode(); im.removeAttribute("loading"); im.alt = ""; im.sizes = "300px"; im.draggable = false; im.style.setProperty("--a", i * 360 / N + "deg"); im.dataset.n = i; axe.append(im); });
+    const tourne = () => { tic = 0; if (x1 === null) { ang += vit - (calme ? 0 : .09); vit *= .95; } axe.style.transform = `translateZ(calc(var(--r)*-1)) rotateY(${ang}deg)`; if (vu && (!calme || Math.abs(vit) > .01)) tic = requestAnimationFrame(tourne); };
+    const relance = () => { if (!tic) tic = requestAnimationFrame(tourne); };
+    ring.addEventListener("pointerdown", e => { x1 = e.clientX; bouge = 0; });
+    addEventListener("pointermove", e => { if (x1 === null) return; vit = (e.clientX - x1) * .16; ang += vit; bouge += Math.abs(e.clientX - x1); x1 = e.clientX; relance(); });
+    ["pointerup", "pointercancel"].forEach(t => addEventListener(t, () => { x1 = null; relance(); }));
+    ring.addEventListener("click", e => { const n = e.target.dataset.n; if (n && bouge < 8) { list = items; at = +n; $('.filters [data-f=""]').click(); open(+n); } });
+    new IntersectionObserver(x => { vu = x.at(-1).isIntersecting; vu && relance(); }).observe(ring); tourne();
     items.forEach(li => $("button", li).addEventListener("click", () => open(list.indexOf(li))));
     $("#prev").onclick = () => open(at - 1); $("#next").onclick = () => open(at + 1); $("#close").onclick = () => box.close();
     box.addEventListener("close", () => { document.body.style.overflow = ""; $("button", list[at]).focus(); });
@@ -93,8 +121,8 @@
     const started = Date.now(), f = form.elements;
     const today = new Date(), iso = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-");
     f.date.min = iso;
-    const prefill = t => { if (t && [...f.type.options].some(o => o.value === t)) f.type.value = t; };
-    prefill(new URLSearchParams(location.search).get("type"));
+    const prefill = q => { q = new URLSearchParams(q); const t = q.get("type"), n = q.get("convives"); if (t && [...f.type.options].some(o => o.value === t)) f.type.value = t; if (/^\d{1,3}$/.test(n)) f.convives.value = n; };
+    prefill(location.search);
     addEventListener("prefill", e => prefill(e.detail));
 
     const rules = {

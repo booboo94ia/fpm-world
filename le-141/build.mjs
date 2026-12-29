@@ -109,12 +109,12 @@ if (k > 0) {
   const css = rd("assets/site.css").replace(/url\((fonts\/[\w.]+)\)/g, (_, f) => `url(${b64("assets/" + f, "font/woff2")})`);
   const views = Object.keys(pages).map(f => `<div class="vue" data-v="${f}" hidden>${small(body(f))}</div>`).join("\n");
   fs.writeFileSync(process.argv[k + 1], `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Le 141, Créteil</title><style>${css}</style><script>document.documentElement.classList.add("js")</script></head><body>${header("")}<main id="contenu">${views}</main>${footer}
-<script>${rd("assets/config.js")}
+<script>window.SANS_3D=1;${rd("assets/config.js")}
 const I=${JSON.stringify(imgs)};
 document.querySelectorAll("[data-i]").forEach(e=>{const u=I[e.dataset.i];if(e.tagName==="IMG")e.src=u;else e.dataset.full=u});
-const go=h=>{const [f,q]=h.split("?");document.querySelectorAll(".vue").forEach(v=>v.hidden=v.dataset.v!==f);document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")===f?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo({top:0,behavior:"instant"});const t=new URLSearchParams(q||"").get("type");if(t)dispatchEvent(new CustomEvent("prefill",{detail:t}));dispatchEvent(new Event("pageshow"))};
+const go=h=>{const [f,q]=h.split("?");document.querySelectorAll(".vue").forEach(v=>v.hidden=v.dataset.v!==f);document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")===f?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo({top:0,behavior:"instant"});if(q)dispatchEvent(new CustomEvent("prefill",{detail:q}));dispatchEvent(new Event("pageshow"))};
 document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href");if(/^\\w+\\.html/.test(h)){e.preventDefault();history.pushState(h,"");go(h)}else if(h==="#contenu"||h.startsWith("#")){e.preventDefault();const t=document.querySelector('.vue:not([hidden]) '+h)||document.querySelector(h);t&&t.scrollIntoView()}});
 addEventListener("popstate",e=>go(e.state||"index.html"));go("index.html");
-</script><script>${rd("assets/site.js")}</script></body></html>`);
+</script><script>${rd("assets/site.js")}</script><script>${rd("assets/3d.js").replaceAll("</script", "<\\/script")}</script></body></html>`);
 }
 console.log("Site assemblé.");
